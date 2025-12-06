@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Uzma 🎉❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent1: #ff6aa3;
+    --accent2: #ffd1e6;
+    --gold: #ffd166;
+    --soft-white: rgba(255,255,255,0.9);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(120deg,#ff9ab3 0%, #ffd1e6 40%, #fff2f8 100%);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Card */
+  .card{
+    width:100%;
+    max-width:920px;
+    margin:24px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+    border-radius:20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  header{
+    text-align:center;
+    padding:18px 12px 6px;
+  }
+  .title{
+    font-size:clamp(24px,6vw,40px);
+    color:var(--accent1);
+    font-weight:700;
+    letter-spacing:0.4px;
+    margin:0;
+  }
+  .subtitle{
+    margin-top:6px;
+    color:#7a4a63;
+    font-size:clamp(13px,2.2vw,16px);
+    font-weight:500;
+  }
+
+  /* Typewriter message */
+  .message-wrap{
+    padding:16px;
+    display:flex;
+    gap:16px;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+  }
+  .typewriter{
+    font-size:clamp(16px,3.2vw,20px);
+    color:#5b3a4a;
+    line-height:1.4;
+    max-width:720px;
+    text-align:center;
+    min-height:3.2em;
+    padding:6px 12px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.6);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05) inset;
+  }
+
+  /* Big button */
+  .cta {
+    margin-top:14px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background: linear-gradient(90deg,var(--accent1), #ff2f75);
+    color:white;
+    border:none;
+    padding:14px 20px;
+    border-radius:40px;
+    font-weight:700;
+    font-size:16px;
+    box-shadow: 0 8px 20px rgba(255,80,150,0.18);
+    transform:translateZ(0);
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .cta:active{ transform:scale(.98) }
+  .cta:hover{ box-shadow: 0 12px 30px rgba(255,80,150,0.22) }
+
+  /* Heart icon pulse */
+  .heart {
+    display:inline-block;
+    width:28px;height:28px;
+    background: radial-gradient(circle at 30% 30%, #fff6, #0000);
+    color:white;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+    animation:beat 1.1s infinite;
+  }
+  @keyframes beat{
+    0%{ transform:scale(1) }
+    40%{ transform:scale(1.25) }
+    100%{ transform:scale(1) }
+  }
+
+  /* Floating hearts & sparkles (CSS generated) */
+  .floaters{
+    pointer-events:none;
+    position:absolute;inset:0;z-index:2;
+    overflow:visible;
+  }
+  .floater{
+    position:absolute;
+    will-change:transform,opacity;
+    animation: rise var(--dur) linear infinite;
+    opacity:0;
+  }
+  @keyframes rise{
+    0%{ transform:translateY(30vh) scale(.6); opacity:0 }
+    5%{ opacity:1 }
+    60%{ opacity:1 }
+    100%{ transform:translateY(-40vh) scale(1); opacity:0 }
+  }
+
+  /* Confetti canvas sits over everything but under modal */
+  #confetti {
+    position:absolute; left:0; top:0; width:100%; height:100%; z-index:3; pointer-events:none;
+  }
+
+  /* Bottom controls: music */
+  .controls{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    align-items:center;
+    margin-top:18px;
+  }
+  .music-btn{
+    background:transparent;border:1px solid rgba(0,0,0,0.06);
+    padding:8px 12px;border-radius:999px;
+    font-weight:600; color:#6b3b4b;
+    display:inline-flex; gap:8px; align-items:center;
+  }
+
+  /* Small footer note */
+  .footer{
+    margin-top:14px;
+    font-size:13px;color:#8b6a76;text-align:center;
+  }
+
+  /* Modal overlay for longer wish */
+  .modal {
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background: rgba(0,0,0,0.46); z-index:50; padding:20px; visibility:hidden; opacity:0;
+    transition:opacity .2s ease, visibility .2s ease;
+  }
+  .modal.open{ visibility:visible; opacity:1 }
+  .modal-card{
+    width:100%; max-width:760px; background:white; border-radius:14px; padding:20px;
+    text-align:center; box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+  }
+  .modal-card h2{ margin:6px 0 8px; color:#ff4a87 }
+  .close-btn{ background:#ff6aa3;border:none;padding:10px 14px;color:white;border-radius:10px;font-weight:700 }
+
+  /* Responsive tweaks */
+  @media (max-width:520px){
+    .gallery{gap:12px}
+    .card{padding:14px;border-radius:16px}
+    .typewriter{font-size:16px}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="card" role="main" aria-labelledby="title">
+  <div class="floaters" id="floaters"></div>
+  <canvas id="confetti"></canvas>
+
+  <header>
+    <h1 id="title" class="title">Happy Birthday, Uzma! 🎉</h1>
+    <div class="subtitle">A little surprise made with ❤️ just for you</div>
+  </header>
+
+  <section class="message-wrap">
+    <div class="typewriter" id="typewriter"></div>
+
+    <button class="cta" id="partyBtn" aria-label="Celebrate">
+      <span class="heart">❤️</span>
+      <span id="ctaText">Tap to celebrate 🎉</span>
+    </button>
+
+    <div class="controls" aria-hidden="false">
+      <button class="music-btn" id="musicBtn" aria-pressed="false">▶ Play music</button>
+      <button class="music-btn" id="wishBtn">Read my wish</button>
+    </div>
+
+    
+  </section>
+</div>
+
+<!-- Modal with longer wish -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <h2>To my beloved Uzma ❤️</h2>
+    <p style="color:#5b3a4a;line-height:1.6;font-size:16px">
+      Every day with you is my favorite day. I hope this year brings you even more laughter, love, and dreams come true.
+      Thank you for being you — beautiful, kind, and wonderful. Happy Birthday, my bacchaaaaa.
+    </p>
+    <div style="margin-top:12px;">
+      <button class="close-btn" id="closeModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Soft background music (replace src if you want a custom track) -->
+<audio id="bgMusic" loop preload="none">
+  <source src="https://cdn.jsdelivr.net/gh/anars/blank-audio@master/1-second-of-silence.mp3" type="audio/mpeg">
+  <!-- Small placeholder silent file; replace with an mp3 URL you own or want to use -->
+</audio>
+
+<script>
+  /* -------------------------
+     Typewriter
+     ------------------------- */
+  const messages = [
+    "Hey Uzma — today is all about you ✨",
+    "You make every moment brighter, every laugh sweeter.",
+    "I love you more than words can say. Happy Birthday! ❤️"
+  ];
+  const typeEl = document.getElementById('typewriter');
+  let mi = 0, ci = 0, forward = true;
+
+  function typeStep(){
+    const txt = messages[mi];
+    if(forward){
+      ci++;
+      typeEl.textContent = txt.slice(0,ci);
+      if(ci === txt.length){ forward = false; setTimeout(typeStep, 1200); return; }
+    } else {
+      ci--;
+      typeEl.textContent = txt.slice(0,ci);
+      if(ci === 0){ forward = true; mi = (mi+1) % messages.length; }
+    }
+    setTimeout(typeStep, forward ? 48 : 18);
+  }
+  typeStep();
+
+  /* -------------------------
+     Floating hearts & sparkles
+     ------------------------- */
+  const floatContainer = document.getElementById('floaters');
+  function makeFloaters(){
+    const shapes = ['❤','✨','💫'];
+    const count = 12;
+    for(let i=0;i<count;i++){
+      const span = document.createElement('div');
+      span.className = 'floater';
+      span.style.left = Math.random()*100 + '%';
+      const s = 12 + Math.random()*28;
+      span.style.fontSize = s+'px';
+      span.style.setProperty('--dur', (6 + Math.random()*8)+'s');
+      span.style.top = (70 + Math.random()*20) + 'vh';
+      span.style.opacity = 0;
+      span.textContent = shapes[Math.floor(Math.random()*shapes.length)];
+      span.style.transform = `translateY(${Math.random()*60}px) rotate(${Math.random()*60-30}deg)`;
+      floatContainer.appendChild(span);
+    }
+  }
+  makeFloaters();
+
+  /* -------------------------
+     Confetti (simple)
+     ------------------------- */
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
+  window.addEventListener('resize', ()=>{ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; });
+
+  function Confetto(){
+    this.x = Math.random()*W;
+    this.y = -10;
+    this.size = 6+Math.random()*10;
+    this.color = `hsl(${Math.floor(Math.random()*360)} 80% 60%)`;
+    this.speed = 2 + Math.random()*4;
+    this.tilt = Math.random()*10;
+    this.tiltSpeed = 0.05 + Math.random()*0.1;
+    this.opacity = 1;
+  }
+  Confetto.prototype.update = function(){
+    this.y += this.speed;
+    this.x += Math.sin(this.y/20)*1.8;
+    this.tilt += this.tiltSpeed;
+    if(this.y > H + 30) this.opacity = 0;
+  };
+  Confetto.prototype.draw = function(ctx){
+    ctx.save();
+    ctx.globalAlpha = this.opacity;
+    ctx.fillStyle = this.color;
+    ctx.translate(this.x,this.y);
+    ctx.rotate(this.tilt*0.1);
+    ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+    ctx.restore();
+  };
+
+  let confetti = [];
+  let confettiPlaying = false;
+  function burstConfetti(){
+    for(let i=0;i<120;i++){
+      confetti.push(new Confetto());
+    }
+    if(!confettiPlaying) { confettiPlaying = true; requestAnimationFrame(loop); }
+  }
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    confetti.forEach((c,i)=>{
+      c.update();
+      c.draw(ctx);
+    });
+    confetti = confetti.filter(c=>c.opacity>0.03 && c.y < H+60);
+    if(confetti.length>0) requestAnimationFrame(loop); else confettiPlaying=false;
+  }
+
+  /* -------------------------
+     Button interactions
+     ------------------------- */
+  const partyBtn = document.getElementById('partyBtn');
+  const ctaText = document.getElementById('ctaText');
+  const bgMusic = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicBtn');
+  const modal = document.getElementById('modal');
+  const wishBtn = document.getElementById('wishBtn');
+  const closeModal = document.getElementById('closeModal');
+
+  partyBtn.addEventListener('click', ()=>{
+    burstConfetti();
+    pulseCard();
+    ctaText.textContent = "Celebrating 🎊";
+    // small sparkle burst (add more floaters quickly)
+    for(let i=0;i<6;i++){
+      const el = document.createElement('div');
+      el.className = 'floater';
+      el.style.left = (40 + Math.random()*20) + '%';
+      el.style.top = (40 + Math.random()*20) + 'vh';
+      el.style.fontSize = (12 + Math.random()*22)+'px';
+      el.style.setProperty('--dur', (3 + Math.random()*4)+'s');
+      el.style.opacity = 1;
+      el.textContent = Math.random()>.5 ? '✨' : '❤';
+      floatContainer.appendChild(el);
+      setTimeout(()=>el.remove(), 5000);
+    }
+  });
+
+  function pulseCard(){
+    const c = document.querySelector('.card');
+    c.animate([{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}], {duration:900, easing:'ease-out'});
+  }
+
+  // Music controls
+  musicBtn.addEventListener('click', ()=>{
+    if(bgMusic.paused){
+      bgMusic.play().catch(()=>{/* autoplay may be blocked; user click triggered it so should work */});
+      musicBtn.textContent = '⏸ Pause music';
+      musicBtn.setAttribute('aria-pressed','true');
+    } else {
+      bgMusic.pause();
+      musicBtn.textContent = '▶ Play music';
+      musicBtn.setAttribute('aria-pressed','false');
+    }
+  });
+
+  // Wish modal
+  wishBtn.addEventListener('click', ()=>{
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+  });
+  closeModal.addEventListener('click', ()=>{
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+  });
+  modal.addEventListener('click', (e)=>{
+    if(e.target === modal){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+  });
+
+  /* Accessibility: let Enter trigger party button */
+  partyBtn.addEventListener('keyup', (e)=>{ if(e.key === 'Enter') partyBtn.click(); });
+
+  /* Prevent overscroll on mobile for nicer feel */
+  document.addEventListener('touchmove', function(e){ /* allow normal */ }, {passive:true});
+
+  /* Replace the silent audio with a nicer track if you want:
+     - Upload an mp3 to GitHub/Netlify and replace audio src
+     - Or tell me a link and I can add it for you.
+  */
+
+</script>
+</body>
+</html>
